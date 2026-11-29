@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yangi yil 2027</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: linear-gradient(150deg,#06152d,#123d68,#281b50);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+header {
+    text-align: center;
+    padding: 35px 12px 15px;
+}
+
+header h1 {
+    color: #ffd36a;
+    font-size: 36px;
+    text-shadow: 0 0 20px gold;
+}
+
+header p {
+    color: #c9e9ff;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    padding: 12px;
+    text-align: center;
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 8px;
+    margin: 25px 0;
+    padding: 15px;
+    background: #ffffff18;
+    border: 2px solid #65e9e0;
+    border-radius: 25px;
+    box-shadow: 0 0 20px #28dcca;
+}
+
+.time {
+    background: #102d4d;
+    border-radius: 15px;
+    padding: 15px 3px;
+}
+
+.time span {
+    display: block;
+    font-size: 27px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.time small {
+    color: #76e8df;
+    font-size: 11px;
+}
+
+.card {
+    background: #ffffff12;
+    border: 1px solid #ffffff55;
+    border-radius: 20px;
+    padding: 18px;
+    margin: 15px 0;
+    box-shadow: 0 0 15px #ffffff18;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 22px;
+    margin: 5px;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    background: linear-gradient(90deg,#e52d70,#11bcae);
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+input {
+    width: 90%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    margin: 10px;
+    font-size: 16px;
+}
+
+audio {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.menu button {
+    min-height: 65px;
+}
+
+.result {
+    color: #ffdc78;
+    font-size: 19px;
+    margin: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #bcd9ee;
+}
+
+.snow {
+    position: fixed;
+    top: -25px;
+    color: white;
+    pointer-events: none;
+    z-index: 10;
+    animation: falling linear infinite;
+}
+
+@keyframes falling {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎄 Yangi yil 2027 🎄</h1>
+    <p>✨ Sehrli bayram olamiga xush kelibsiz! ✨</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>🎅 Yangi yilgacha qoldi</h2>
+
+        <div class="countdown">
+            <div class="time">
+                <span id="days">0</span>
+                <small>KUN</small>
+            </div>
+
+            <div class="time">
+                <span id="hours">0</span>
+                <small>SOAT</small>
+            </div>
+
+            <div class="time">
+                <span id="minutes">0</span>
+                <small>DAQIQA</small>
+            </div>
+
+            <div class="time">
+                <span id="seconds">0</span>
+                <small>SONIYA</small>
+            </div>
+        </div>
+
+        <h2 id="timerText">Yangi yilni kutamiz! 🎄</h2>
+    </div>
+
+    <div class="card">
+        <h2>🎵 Yangi yil musiqalari</h2>
+        <p>O‘zingizdagi bayram musiqasini tanlang:</p>
+
+        <input type="file" id="musicFile"
+               accept="audio/*">
+
+        <audio id="player" controls>
+            Brauzeringiz audio pleerni qo‘llab-quvvatlamaydi.
+        </audio>
+    </div>
+
+    <div class="card">
+        <h2>🎁 Interaktiv bo‘limlar</h2>
+
+        <div class="menu">
+            <button onclick="showTab('home')">
+                🏠 Bosh sahifa
+            </button>
+
+            <button onclick="showTab('movie')">
+                🎬 Kinolar
+            </button>
+
+            <button onclick="showTab('greeting')">
+                🎁 Tabriklar
+            </button>
+
+            <button onclick="showTab('name')">
+                ✨ Nik generator
+            </button>
+
+            <button onclick="showTab('certificate')">
+                🏆 Sertifikat
+            </button>
+
+            <button onclick="showTab('calendar')">
+                📅 Taqvim
+            </button>
+        </div>
+    </div>
+
+    <div class="card" id="content">
+        <h2>🎄 Xush kelibsiz!</h2>
+        <p>Bo‘limlardan birini tanlang.</p>
+    </div>
+
+</div>
+
+<footer>
+    <p>🎄 Yangi yil 2027 🎄</p>
+    <p>Bayramingiz muborak bo‘lsin!</p>
+</footer>
+
+<script>
+
+// YANGI YIL TAYMERI
+
+function updateTimer() {
+
+    let target = new Date(2027, 0, 1, 0, 0, 0);
+    let now = new Date();
+
+    let diff = target - now;
+
+    if (diff <= 0) {
+        document.getElementById("timerText").innerText =
+            "🎉 Yangi yil muborak! 🎉";
+
+        ["days","hours","minutes","seconds"].forEach(id => {
+            document.getElementById(id).innerText = "0";
+        });
+
+        return;
+    }
+
+    let days = Math.floor(diff / 86400000);
+    let hours = Math.floor(diff / 3600000) % 24;
+    let minutes = Math.floor(diff / 60000) % 60;
+    let seconds = Math.floor(diff / 1000) % 60;
+
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+}
+
+updateTimer();
+setInterval(updateTimer, 1000);
+
+
+// QOR YOGISHI
+
+for (let i = 0; i < 45; i++) {
+
+    let snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.innerText = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.animationDuration =
+        (4 + Math.random() * 7) + "s";
+
+    snow.style.animationDelay =
+        Math.random() * 6 + "s";
+
+    snow.style.fontSize =
+        (10 + Math.random() * 17) + "px";
+
+    document.body.appendChild(snow);
+}
+
+
+// MUSIQA TANLASH
+
+document.getElementById("musicFile").addEventListener(
+    "change", function() {
+
+        let file = this.files[0];
+
+        if (file) {
+            let player = document.getElementById("player");
+
+            player.src = URL.createObjectURL(file);
+            player.play();
+        }
+    }
+);
+
+
+// BO'LIMLAR
+
+function showTab(tab) {
+
+    let content = document.getElementById("content");
+
+    if (tab === "home") {
+        content.innerHTML =
+        "<h2>🎄 Bosh sahifa</h2><p>Yangi yil portaliga xush kelibsiz!</p>";
+    }
+
+    if (tab === "movie") {
+        content.innerHTML =
+        "<h2>🎬 Yangi yil kinolari</h2>" +
+        "<p>Uyda yolg‘iz</p>" +
+        "<p>Grinch</p>" +
+        "<p>Qorbobo sarguzashtlari</p>";
+    }
+
+    if (tab === "greeting") {
+        content.innerHTML =
+        "<h2>🎁 Yangi yil tabrigi</h2>" +
+        "<p>Yangi yil sizga baxt, omad va quvonch olib kelsin!</p>" +
+        "<button onclick='copyGreeting()'>Tabrikni nusxalash</button>";
+    }
+
+    if (tab === "name") {
+        content.innerHTML =
+        "<h2>✨ Sehrli nik generator</h2>" +
+        "<input id='nickname' placeholder='Ismingizni yozing'>" +
+        "<button onclick='makeNick()'>Nik yaratish</button>" +
+        "<div class='result' id='nickResult'></div>";
+    }
+
+    if (tab === "certificate") {
+        content.innerHTML =
+        "<h2>🏆 Yangi yil sertifikati</h2>" +
+        "<input id='certName' placeholder='Ismingizni yozing'>" +
+        "<button onclick='makeCertificate()'>Sertifikat yaratish</button>" +
+        "<div class='result' id='certResult'></div>";
+    }
+
+    if (tab === "calendar") {
+        content.innerHTML =
+        "<h2>📅 Yangi yil 2027</h2>" +
+        "<p>1-yanvar 2027 — Juma</p>" +
+        "<p>Yangi yil bayrami!</p>";
+    }
+}
+
+
+// NIK GENERATOR
+
+function makeNick() {
+
+    let name = document.getElementById("nickname").value;
+
+    if (!name.trim()) {
+        alert("Ismingizni yozing!");
+        return;
+    }
+
+    document.getElementById("nickResult").innerText =
+        "✨ ❄ " + name + " ❄ ✨";
+}
+
+
+// TABRIK NUSXALASH
+
+function copyGreeting() {
+
+    let greeting =
+    "Yangi yil muborak! Sizga baxt, omad va quvonch tilayman! 🎄";
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(greeting)
+        .then(() => alert("Tabrik nusxalandi!"))
+        .catch(() => alert(greeting));
+    } else {
+        alert(greeting);
+    }
+}
+
+
+// SERTIFIKAT
+
+function makeCertificate() {
+
+    let name = document.getElementById("certName").value;
+
+    if (!name.trim()) {
+        alert("Ismingizni kiriting!");
+        return;
+    }
+
+    document.getElementById("certResult").innerHTML =
+    "<div style='border:3px solid gold;padding:20px;border-radius:15px;background:#17385b'>" +
+    "<h2>🏆 SERTIFIKAT 🏆</h2>" +
+    "<p>Ushbu sertifikat</p>" +
+    "<h2>" + escapeHTML(name) + "</h2>" +
+    "<p>Yangi yil 2027 bayrami munosabati bilan taqdim etiladi!</p>" +
+    "🎄✨🎄</div>" +
+    "<button onclick='window.print()'>Chop etish</button>";
+}
+
+function escapeHTML(text) {
+    return text.replace(/[&<>"']/g, function(c) {
+        return {
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#39;"
+        }[c];
+    });
+}
+
+</script>
+
+</body>
+</html>
