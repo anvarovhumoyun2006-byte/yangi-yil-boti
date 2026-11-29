@@ -3,131 +3,220 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yangi yil — Musiqa va Kinolar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yangi yil 2027 | Musiqa va Kinolar</title>
+
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;font-family:Arial,sans-serif;color:white;
- background:linear-gradient(140deg,#07152e,#123d68,#301b50);
- min-height:100vh;padding:20px
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:white;
+ background:linear-gradient(135deg,#04152f,#092c59,#25134c);
+ min-height:100vh;
 }
-.container{max-width:900px;margin:auto}
-header{text-align:center;padding:25px 10px}
-h1{font-size:32px;color:#ffd76a}
-nav{text-align:center;margin:20px}
+header{
+ text-align:center;
+ padding:25px 15px;
+ background:linear-gradient(#06142be8,#092c59dd);
+}
+h1{
+ color:#ffdf80;
+ font-size:clamp(28px,5vw,46px);
+ text-shadow:0 0 18px #ffb52d;
+}
+header p{font-size:17px}
+nav{
+ display:flex;
+ justify-content:center;
+ gap:12px;
+ flex-wrap:wrap;
+ padding:15px;
+}
 button{
- background:#ffd76a;color:#18213b;border:0;
- padding:12px 20px;border-radius:12px;
- cursor:pointer;font-weight:bold;margin:5px
+ border:0;
+ border-radius:30px;
+ padding:13px 22px;
+ font-weight:bold;
+ cursor:pointer;
+ background:#ffd76a;
+ color:#132344;
 }
-.section{
- background:#ffffff12;border:1px solid #ffffff30;
- border-radius:18px;padding:20px;margin:20px 0
+button:hover{transform:scale(1.04)}
+.hero{
+ max-width:1100px;
+ margin:10px auto 25px;
+ padding:0 15px;
 }
-.item{
- background:#ffffff12;border-radius:12px;
- padding:15px;margin:12px 0
+.hero img{
+ width:100%;
+ display:block;
+ border-radius:22px;
+ border:2px solid #5aaaff;
+ box-shadow:0 0 25px #147cff88;
 }
+.container{
+ max-width:1100px;
+ margin:auto;
+ padding:15px;
+}
+.panel{
+ background:#071b3bee;
+ border:1px solid #3b8cff;
+ border-radius:20px;
+ padding:22px;
+ margin:20px 0;
+ box-shadow:0 0 20px #126bff55;
+}
+h2{color:#ffdc78}
+.song,.movie{
+ background:#102b55;
+ border:1px solid #345b94;
+ border-radius:15px;
+ padding:15px;
+ margin:12px 0;
+}
+.song h3,.movie h3{margin-top:0}
 audio{width:100%;margin-top:10px}
-a{color:#ffd76a}
-h2{color:#ffd76a}
-small{color:#d4dced}
+.movie a{
+ display:inline-block;
+ background:#c91d35;
+ color:white;
+ text-decoration:none;
+ padding:11px 18px;
+ border-radius:25px;
+ margin-top:10px;
+}
+footer{
+ text-align:center;
+ padding:30px 10px;
+ color:#ffdc78;
+}
+.snow{
+ position:fixed;
+ top:-20px;
+ color:white;
+ pointer-events:none;
+ z-index:10;
+ animation:fall linear infinite;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
 </style>
 </head>
+
 <body>
-<div class="container">
 
 <header>
-<h1>🎄 Yangi yil olamiga xush kelibsiz!</h1>
-<p>🎵 Sevimli qo‘shiqlaringiz va 🎬 qiziqarli kinolar</p>
+<h1>🎄 Yangi yil 2027 🎄</h1>
+<p>❄️ Yangi yil olamiga xush kelibsiz! ❄️</p>
+<p>🎵 Sevimli qo‘shiqlar va 🎬 qiziqarli kinolar</p>
 </header>
 
 <nav>
-<button onclick="showSection('music')">🎵 Musiqalar</button>
-<button onclick="showSection('movies')">🎬 Kinolar</button>
+<button onclick="showTab('music')">🎵 Musiqalar</button>
+<button onclick="showTab('movies')">🎬 Kinolar</button>
+<button onclick="location.href='index.html'">🏠 Bosh sahifa</button>
 </nav>
 
-<section id="music" class="section">
-<h2>🎵 Yangi yil qo‘shiqlari</h2>
-<p>Sevimli qo‘shig‘ingizni tanlang va tinglang.</p>
+<!-- YANGI YIL RASMI -->
+<div class="hero">
+<img src="new-year-design.png"
+alt="Yangi yil 2027 bayramona manzarasi">
+</div>
 
-<div id="musicList"></div>
+<div class="container">
+
+<section class="panel" id="music">
+<h2>🎵 Yangi yil qo‘shiqlari</h2>
+<p>Qo‘shiqni tanlang va zavq bilan tinglang!</p>
+
+<div id="songList"></div>
 </section>
 
-<section id="movies" class="section" style="display:none">
+<section class="panel" id="movies" style="display:none">
 <h2>🎬 Yangi yil kinolari</h2>
 
-<div class="item">
+<div class="movie">
 <h3>🏠 Uyda yolg‘iz</h3>
-<p>Kevin haqidagi mashhur yangi yil filmi.</p>
-<a href="https://www.disneyplus.com/" target="_blank">
-Rasmiy tomosha platformasini ochish
-</a>
+<p>Kevin va uning qiziqarli sarguzashtlari.</p>
+<a href="https://www.disneyplus.com/"
+target="_blank">Tomosha qilish platformasi</a>
 </div>
 
-<div class="item">
+<div class="movie">
 <h3>❄️ Klaus</h3>
-<p>Yangi yil va mehr-oqibat haqida multfilm.</p>
-<a href="https://www.netflix.com/" target="_blank">
-Netflix'ni ochish
-</a>
+<p>Mehr-oqibat va mo‘jizalarga boy yangi yil multfilmi.</p>
+<a href="https://www.netflix.com/"
+target="_blank">Tomosha qilish platformasi</a>
 </div>
 
-<div class="item">
+<div class="movie">
 <h3>💚 Grinch</h3>
 <p>Yangi yilni yoqtirmaydigan Grinch haqidagi film.</p>
-<a href="https://www.justwatch.com/" target="_blank">
-Tomosha qilish imkoniyatlarini topish
-</a>
+<a href="https://www.justwatch.com/"
+target="_blank">Qayerda tomosha qilishni topish</a>
 </div>
-
 </section>
 
-<footer style="text-align:center;padding:25px">
-<p>❤️ Yangi yil 2027 muborak!</p>
-</footer>
-
 </div>
 
+<footer>
+<h2>❤️ Yangi yil 2027 muborak! ❤️</h2>
+<p>Baxt, omad va quvonch sizga yor bo‘lsin!</p>
+</footer>
+
 <script>
-// Qo'shiqlar ro'yxati.
-// Yangi MP3 qo'shish uchun shu ro'yxatga yangi qator qo'shing.
-const songs = [
- {name:"Yangi yil qo'shig'i 1",file:"music/song1.mp3"},
- {name:"Yangi yil qo'shig'i 2",file:"music/song2.mp3"},
- {name:"O'zbekcha yangi yil qo'shig'i",file:"music/song3.mp3"}
+// QO'SHIQLAR RO'YXATI
+const songs=[
+ {name:"Yangi yil qo‘shig‘i 1",file:"music/song1.mp3"},
+ {name:"Yangi yil qo‘shig‘i 2",file:"music/song2.mp3"},
+ {name:"O‘zbekcha yangi yil qo‘shig‘i",file:"music/song3.mp3"}
 ];
 
-const list=document.getElementById("musicList");
+const songList=document.getElementById("songList");
 
-songs.forEach((song,index)=>{
- const div=document.createElement("div");
- div.className="item";
+songs.forEach(song=>{
+ const box=document.createElement("div");
+ box.className="song";
 
  const title=document.createElement("h3");
  title.textContent="🎶 "+song.name;
 
- const audio=document.createElement("audio");
- audio.controls=true;
- audio.preload="none";
+ const player=document.createElement("audio");
+ player.controls=true;
+ player.preload="none";
 
  const source=document.createElement("source");
  source.src=song.file;
  source.type="audio/mpeg";
 
- audio.appendChild(source);
- div.appendChild(title);
- div.appendChild(audio);
- list.appendChild(div);
+ player.appendChild(source);
+ box.appendChild(title);
+ box.appendChild(player);
+ songList.appendChild(box);
 });
 
-function showSection(id){
+function showTab(tab){
  document.getElementById("music").style.display=
- id==="music"?"block":"none";
+ tab==="music"?"block":"none";
  document.getElementById("movies").style.display=
- id==="movies"?"block":"none";
+ tab==="movies"?"block":"none";
+}
+
+// QOR YOG'ISHI
+for(let i=0;i<35;i++){
+ const snow=document.createElement("div");
+ snow.className="snow";
+ snow.textContent="❄";
+ snow.style.left=Math.random()*100+"vw";
+ snow.style.animationDuration=(5+Math.random()*8)+"s";
+ snow.style.animationDelay=Math.random()*8+"s";
+ snow.style.fontSize=(10+Math.random()*15)+"px";
+ document.body.appendChild(snow);
 }
 </script>
+
 </body>
 </html>
