@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yangi yil — Musiqa va Kinolar</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;color:white;
+ background:linear-gradient(140deg,#07152e,#123d68,#301b50);
+ min-height:100vh;padding:20px
+}
+.container{max-width:900px;margin:auto}
+header{text-align:center;padding:25px 10px}
+h1{font-size:32px;color:#ffd76a}
+nav{text-align:center;margin:20px}
+button{
+ background:#ffd76a;color:#18213b;border:0;
+ padding:12px 20px;border-radius:12px;
+ cursor:pointer;font-weight:bold;margin:5px
+}
+.section{
+ background:#ffffff12;border:1px solid #ffffff30;
+ border-radius:18px;padding:20px;margin:20px 0
+}
+.item{
+ background:#ffffff12;border-radius:12px;
+ padding:15px;margin:12px 0
+}
+audio{width:100%;margin-top:10px}
+a{color:#ffd76a}
+h2{color:#ffd76a}
+small{color:#d4dced}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+<h1>🎄 Yangi yil olamiga xush kelibsiz!</h1>
+<p>🎵 Sevimli qo‘shiqlaringiz va 🎬 qiziqarli kinolar</p>
+</header>
+
+<nav>
+<button onclick="showSection('music')">🎵 Musiqalar</button>
+<button onclick="showSection('movies')">🎬 Kinolar</button>
+</nav>
+
+<section id="music" class="section">
+<h2>🎵 Yangi yil qo‘shiqlari</h2>
+<p>Sevimli qo‘shig‘ingizni tanlang va tinglang.</p>
+
+<div id="musicList"></div>
+</section>
+
+<section id="movies" class="section" style="display:none">
+<h2>🎬 Yangi yil kinolari</h2>
+
+<div class="item">
+<h3>🏠 Uyda yolg‘iz</h3>
+<p>Kevin haqidagi mashhur yangi yil filmi.</p>
+<a href="https://www.disneyplus.com/" target="_blank">
+Rasmiy tomosha platformasini ochish
+</a>
+</div>
+
+<div class="item">
+<h3>❄️ Klaus</h3>
+<p>Yangi yil va mehr-oqibat haqida multfilm.</p>
+<a href="https://www.netflix.com/" target="_blank">
+Netflix'ni ochish
+</a>
+</div>
+
+<div class="item">
+<h3>💚 Grinch</h3>
+<p>Yangi yilni yoqtirmaydigan Grinch haqidagi film.</p>
+<a href="https://www.justwatch.com/" target="_blank">
+Tomosha qilish imkoniyatlarini topish
+</a>
+</div>
+
+</section>
+
+<footer style="text-align:center;padding:25px">
+<p>❤️ Yangi yil 2027 muborak!</p>
+</footer>
+
+</div>
+
+<script>
+// Qo'shiqlar ro'yxati.
+// Yangi MP3 qo'shish uchun shu ro'yxatga yangi qator qo'shing.
+const songs = [
+ {name:"Yangi yil qo'shig'i 1",file:"music/song1.mp3"},
+ {name:"Yangi yil qo'shig'i 2",file:"music/song2.mp3"},
+ {name:"O'zbekcha yangi yil qo'shig'i",file:"music/song3.mp3"}
+];
+
+const list=document.getElementById("musicList");
+
+songs.forEach((song,index)=>{
+ const div=document.createElement("div");
+ div.className="item";
+
+ const title=document.createElement("h3");
+ title.textContent="🎶 "+song.name;
+
+ const audio=document.createElement("audio");
+ audio.controls=true;
+ audio.preload="none";
+
+ const source=document.createElement("source");
+ source.src=song.file;
+ source.type="audio/mpeg";
+
+ audio.appendChild(source);
+ div.appendChild(title);
+ div.appendChild(audio);
+ list.appendChild(div);
+});
+
+function showSection(id){
+ document.getElementById("music").style.display=
+ id==="music"?"block":"none";
+ document.getElementById("movies").style.display=
+ id==="movies"?"block":"none";
+}
+</script>
+</body>
+</html>
