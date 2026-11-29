@@ -1,157 +1,131 @@
 
 import os
-import logging
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
 
-from telegram import (
-    Update,
-    InlineKeyboardButton,
-    InlineKeyboardMarkup
-)
+from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import (
-    Application,
-    CommandHandler,
-    CallbackQueryHandler,
+    Application, CommandHandler, CallbackQueryHandler,
     ContextTypes
 )
 
-logging.basicConfig(level=logging.INFO)
-
 TOKEN = os.getenv("BOT_TOKEN")
+UZB = timezone(timedelta(hours=5))
 
-SITE = "https://anvarovhumoyun2006-byte.github.io/yangi-yil-boti"
-
-SONGS = [
-    ("🎄 Yangi yil qo‘shig‘i 1", "song1.mp3"),
-    ("🎅 Yangi yil qo‘shig‘i 2", "song2.mp3"),
-    ("❄️ Yangi yil qo‘shig‘i 3", "song3.mp3"),
-]
-
-MOVIES = [
-    ("🏠 Uyda yolg‘iz", "https://www.youtube.com/results?search_query=Home+Alone+official+trailer"),
-    ("🎅 Klaus", "https://www.youtube.com/results?search_query=Klaus+official+trailer"),
-    ("💚 Grinch", "https://www.youtube.com/results?search_query=The+Grinch+official+trailer"),
-]
-
+def main_menu():
+    return InlineKeyboardMarkup([
+        [InlineKeyboardButton("⏳ Yangi yil taymeri", callback_data="timer")],
+        [InlineKeyboardButton("🎵 Musiqalar", callback_data="music")],
+        [InlineKeyboardButton("🏠 Uyda yolg‘iz", callback_data="home")],
+        [InlineKeyboardButton("🎅 Klaus", callback_data="klaus")],
+        [InlineKeyboardButton("🚂 Shimoliy ekspress", callback_data="express")]
+    ])
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    keyboard = [
-        [InlineKeyboardButton("🎵 Qo‘shiqlar", callback_data="songs")],
-        [InlineKeyboardButton("🎬 Kinolar", callback_data="movies")],
-        [InlineKeyboardButton("🌐 Yangi yil saytimiz", url=SITE)]
-    ]
-
     await update.message.reply_text(
-        "🎄 Assalomu alaykum!\n\n"
-        "Yangi yil 2027 botiga xush kelibsiz!\n"
-        "Kerakli bo‘limni tanlang:",
-        reply_markup=InlineKeyboardMarkup(keyboard)
+        "🎄✨ YANGI YIL OLAMIGA XUSH KELIBSIZ! ✨🎄\n\n"
+        "❄️ Qorli tunlar, sehrli filmlar va yoqimli musiqalar!\n"
+        "Quyidagi bo‘limlardan birini tanlang:",
+        reply_markup=main_menu()
     )
-
 
 async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
     await query.answer()
 
-    if query.data == "songs":
-        keyboard = []
+    if query.data == "timer":
+        now = datetime.now(UZB)
+        target = datetime(2027, 1, 1, 0, 0, 0, tzinfo=UZB)
+        left = target - now
 
-        for index, (name, filename) in enumerate(SONGS):
-            keyboard.append([
-                InlineKeyboardButton(
-                    name,
-                    callback_data=f"song_{index}"
-                )
-            ])
-
-        keyboard.append([
-            InlineKeyboardButton("⬅️ Orqaga", callback_data="home")
-        ])
+        if left.total_seconds() <= 0:
+            message = "🎉 YANGI YIL KELDI! 2027 MUBORAK!"
+        else:
+            days = left.days
+            hours, remainder = divmod(left.seconds, 3600)
+            minutes, seconds = divmod(remainder, 60)
+            message = (
+                "⏳ 2027-YILGACHA QOLGAN VAQT:\n\n"
+                f"🎄 {days} kun\n"
+                f"🕒 {hours} soat\n"
+                f"⏰ {minutes} minut\n"
+                f"⌛ {seconds} sekund"
+            )
 
         await query.edit_message_text(
-            "🎵 Yangi yil qo‘shiqlaridan birini tanlang:",
-            reply_markup=InlineKeyboardMarkup(keyboard)
+            message,
+            reply_markup=InlineKeyboardMarkup([
+                [InlineKeyboardButton("🔄 Yangilash", callback_data="timer")],
+                [InlineKeyboardButton("🏠 Bosh menyu", callback_data="back")]
+            ])
         )
 
-    elif query.data == "movies":
-        keyboard = []
-
-        for name, link in MOVIES:
-            keyboard.append([
-                InlineKeyboardButton(name, url=link)
-            ])
-
-        keyboard.append([
-            InlineKeyboardButton("⬅️ Orqaga", callback_data="home")
-        ])
-
+    elif query.data == "music":
         await query.edit_message_text(
-            "🎬 Kinoni tanlang. Treyler havolasi ochiladi:",
-            reply_markup=InlineKeyboardMarkup(keyboard)
+            "🎵 YANGI YIL MUSIQALARI\n\n"
+            "Quyidagi musiqalardan birini tanlang:",
+            reply_markup=InlineKeyboardMarkup([
+                [InlineKeyboardButton("🏠 Uyda yolg‘iz musiqasi", callback_data="song_home")],
+                [InlineKeyboardButton("🎅 Klaus musiqasi", callback_data="song_klaus")],
+                [InlineKeyboardButton("🚂 Shimoliy ekspress musiqasi", callback_data="song_express")],
+                [InlineKeyboardButton("⬅️ Orqaga", callback_data="back")]
+            ])
+        )
+
+    elif query.data in ("home", "klaus", "express"):
+        films = {
+            "home": ("🏠 UYDA YOLG‘IZ", "Home Alone"),
+            "klaus": ("🎅 KLAUS", "Klaus"),
+            "express": ("🚂 SHIMOLIY EKSPRESS", "The Polar Express")
+        }
+        title, search = films[query.data]
+        await query.edit_message_text(
+            f"{title}\n\n🎬 Film treylerini ko‘rish uchun tugmani bosing.",
+            reply_markup=InlineKeyboardMarkup([
+                [InlineKeyboardButton(
+                    "▶️ Treylerini ko‘rish",
+                    url="https://www.youtube.com/results?search_query=" +
+                        search.replace(" ", "+") + "+trailer"
+                )],
+                [InlineKeyboardButton("🎵 Musiqalar", callback_data="music")],
+                [InlineKeyboardButton("⬅️ Bosh menyu", callback_data="back")]
+            ])
         )
 
     elif query.data.startswith("song_"):
-        index = int(query.data.split("_")[1])
+        songs = {
+            "song_home": "uyda_yolgiz.mp3",
+            "song_klaus": "klaus.mp3",
+            "song_express": "shimoliy_ekspress.mp3"
+        }
+        filename = songs[query.data]
+        path = Path("music") / filename
 
-        if index < 0 or index >= len(SONGS):
-            await query.message.reply_text("Qo‘shiq topilmadi.")
-            return
-
-        name, filename = SONGS[index]
-        audio_url = f"{SITE}/music/{filename}"
-
-        await query.message.reply_text(
-            f"🎵 {name}\nQo‘shiq yuborilmoqda..."
-        )
-
-        try:
-            await context.bot.send_audio(
-                chat_id=query.message.chat_id,
-                audio=audio_url,
-                title=name,
-                performer="Yangi yil 2027"
+        if path.exists():
+            await query.message.reply_audio(
+                audio=str(path),
+                caption="🎄 Yoqimli tinglash!"
             )
-        except Exception:
-            await query.message.reply_text(
-                "Qo‘shiq yuborilmadi. MP3 fayl GitHub'da borligini tekshiring."
+        else:
+            await query.answer(
+                f"{filename} fayli hali music papkasiga joylanmagan.",
+                show_alert=True
             )
 
-    elif query.data == "home":
-        keyboard = [
-            [InlineKeyboardButton("🎵 Qo‘shiqlar", callback_data="songs")],
-            [InlineKeyboardButton("🎬 Kinolar", callback_data="movies")],
-            [InlineKeyboardButton("🌐 Saytimiz", url=SITE)]
-        ]
-
+    elif query.data == "back":
         await query.edit_message_text(
-            "🎄 Bosh menyu. Bo‘limni tanlang:",
-            reply_markup=InlineKeyboardMarkup(keyboard)
+            "🎄 Bosh menyu. Kerakli bo‘limni tanlang:",
+            reply_markup=main_menu()
         )
-
-
-async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text(
-        "🎄 Yangi yil 2027 bot\n\n"
-        "/start — Bosh menyu\n"
-        "/help — Yordam"
-    )
-
 
 def main():
     if not TOKEN:
-        raise RuntimeError(
-            "BOT_TOKEN topilmadi. Hosting sozlamalariga BOT_TOKEN kiriting."
-        )
+        raise RuntimeError("BOT_TOKEN sozlanmagan!")
 
     app = Application.builder().token(TOKEN).build()
-
     app.add_handler(CommandHandler("start", start))
-    app.add_handler(CommandHandler("help", help_command))
     app.add_handler(CallbackQueryHandler(buttons))
-
-    print("Yangi yil boti ishga tushdi!")
-
     app.run_polling()
-
 
 if __name__ == "__main__":
     main()
