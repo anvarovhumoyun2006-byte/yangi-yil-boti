@@ -9,211 +9,184 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;color:white;font-family:Arial,sans-serif;
- background:#03112b;
+ margin:0;background:#020b24;color:white;
+ font-family:Arial,sans-serif;
 }
-.hero{
- min-height:390px;padding:25px 6%;
- background:
- linear-gradient(90deg,rgba(0,8,30,.78),rgba(0,8,30,.2)),
- url("https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=1800") center/cover;
- position:relative;text-align:center;
- display:flex;flex-direction:column;justify-content:center;
+header{
+ background:#061735;padding:14px;text-align:center;
+ border-bottom:2px solid #e9bd50;
 }
-nav{
- position:absolute;top:15px;left:0;width:100%;
- display:flex;justify-content:space-around;align-items:center;
- flex-wrap:wrap;gap:12px;padding:0 15px;
-}
+header h1{color:#ffdc72;margin:5px}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 nav a{
- color:white;text-decoration:none;background:#071b40;
- border:1px solid #558bff;border-radius:25px;
- padding:11px 17px;font-size:13px;
+ color:white;text-decoration:none;background:#102b5a;
+ border:1px solid #579bff;border-radius:20px;
+ padding:10px 15px;font-size:14px;
 }
-.logo{font-size:22px;font-weight:bold;color:#ffd45d}
-.hero h1{
- font-family:Georgia,serif;font-size:clamp(35px,6vw,65px);
- color:#ffdf78;text-shadow:0 0 18px #ffb52e;margin:65px 0 8px;
-}
-.hero p{font-size:18px}
-.countdown{
- display:flex;justify-content:center;gap:12px;
- flex-wrap:wrap;margin:25px auto;
-}
-.time{
- background:rgba(0,15,50,.85);
- border:1px solid #54aaff;border-radius:15px;
- padding:15px 20px;min-width:90px;
- box-shadow:0 0 18px #087cff;
-}
-.time strong{display:block;font-size:32px;color:#ffdf70}
-.time span{font-size:12px;color:#d6e8ff}
-section{padding:35px 5%;max-width:1250px;margin:auto}
-.section-title{
- text-align:center;color:#ffdf78;font-size:30px;
- margin:10px 0 25px;
+.container{width:95%;max-width:1100px;margin:20px auto}
+.design{
+ width:100%;height:auto;display:block;
+ border:2px solid #e9bd50;border-radius:12px;
+ box-shadow:0 0 22px #087bff;
 }
 .panel{
- background:linear-gradient(145deg,#071d4b,#06102c);
- border:1px solid #278bff;border-radius:22px;
- padding:22px;box-shadow:0 0 22px #0754b9;
+ margin:25px 0;padding:22px;
+ background:linear-gradient(140deg,#071d4b,#06102c);
+ border:1px solid #278bff;border-radius:18px;
+ box-shadow:0 0 18px #0754b9;
 }
-.music-row{
- display:flex;align-items:center;gap:14px;
- padding:13px;margin:10px 0;
- background:#10295a;border-radius:13px;
+h2{text-align:center;color:#ffdf75}
+.timer{
+ display:flex;justify-content:center;gap:12px;flex-wrap:wrap
 }
-.music-icon{font-size:30px}
-.music-info{flex:1;min-width:0}
-.music-info b{display:block}
-.music-info small{color:#b8d2ff}
+.time{
+ min-width:85px;text-align:center;padding:13px;
+ border:1px solid #f3c64f;border-radius:12px;
+ background:#020d2c;
+}
+.time strong{display:block;color:#ffdf75;font-size:30px}
+.time span{font-size:12px}
+.song{
+ display:flex;align-items:center;gap:12px;
+ background:#102b5a;border-radius:12px;
+ padding:12px;margin:10px 0;
+}
+.song-info{flex:1}
+.song-info small{display:block;color:#b8d5ff;margin-top:5px}
 button{
- cursor:pointer;border:0;border-radius:25px;
- padding:10px 17px;color:white;
- background:linear-gradient(90deg,#075bff,#8b27ff);
- font-weight:bold;
+ border:0;border-radius:22px;padding:10px 17px;
+ color:white;background:linear-gradient(90deg,#075bff,#862cff);
+ cursor:pointer;font-weight:bold;
 }
-button:hover{filter:brightness(1.2)}
-.player-controls{
- display:flex;align-items:center;justify-content:center;
- gap:18px;margin-top:20px;flex-wrap:wrap;
+.controls{
+ display:flex;justify-content:center;align-items:center;
+ gap:14px;flex-wrap:wrap;margin-top:18px
 }
-input[type=range]{accent-color:#ffcc52;width:180px}
-.now-playing{text-align:center;color:#ffdf78;margin-top:15px}
+input[type=range]{width:180px;accent-color:#ffcf50}
+#nowPlaying{text-align:center;color:#ffdf75;margin-top:15px}
 .movies{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:20px;
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:18px;
 }
 .movie{
- background:#0c2048;border:1px solid #4b91ff;
- border-radius:17px;overflow:hidden;text-align:center;
- box-shadow:0 5px 18px #0008;
+ background:#10244b;border:1px solid #3c8eff;
+ border-radius:15px;overflow:hidden;text-align:center;
+ padding-bottom:18px;
 }
-.movie img{width:100%;height:250px;object-fit:cover}
-.movie h3{color:#ffdf78;margin:13px 5px 7px}
-.movie p{color:#c9dcff;font-size:13px;padding:0 12px}
+.movie img{width:100%;height:220px;object-fit:cover}
+.movie h3{color:#ffdf75}
+.movie p{padding:0 12px;color:#d3e2ff;font-size:14px}
 .movie a{
- display:inline-block;margin:8px 0 18px;
- background:#d71932;color:white;text-decoration:none;
- padding:10px 18px;border-radius:25px;font-size:13px;
+ display:inline-block;color:white;background:#d71932;
+ text-decoration:none;padding:10px 16px;border-radius:20px;
+ font-size:13px;
 }
-footer{
- text-align:center;padding:25px;color:#ffdf78;
- background:#020b20;
-}
+footer{text-align:center;padding:25px;color:#ffdf75}
 .snow{
- position:fixed;top:-15px;color:white;
+ position:fixed;top:-20px;color:white;
  pointer-events:none;z-index:10;
  animation:fall linear forwards;
 }
 @keyframes fall{to{transform:translateY(105vh);opacity:.2}}
-@media(max-width:600px){
- nav{position:relative;padding-top:5px}
- .hero h1{margin-top:30px}
- .hero{min-height:440px}
- .time{min-width:70px;padding:12px}
- .time strong{font-size:25px}
- .music-row{gap:8px}
+@media(max-width:550px){
+ .time{min-width:65px;padding:9px}
+ .time strong{font-size:23px}
+ .panel{padding:13px}
 }
 </style>
 </head>
 
 <body>
 
-<header class="hero">
+<header>
+ <h1>🎄 Yangi yil 2027 🎄</h1>
  <nav>
-  <div class="logo">🎄 Yangi Vil 2027</div>
-  <a href="index.html">🏠 Bosh sahifa</a>
+  <a href="#top">🏠 Bosh sahifa</a>
+  <a href="#timer">⏳ Hisoblagich</a>
   <a href="#music">🎵 Musiqa</a>
   <a href="#movies">🎬 Kinolar</a>
  </nav>
-
- <h1>Yangi yil olamiga<br>xush kelibsiz!</h1>
- <p>✨ Mo‘jizalarga boy 2027-yilni birgalikda kutib olamiz! ✨</p>
-
- <h2 style="color:#ffdf78">🎉 Yangi yilgacha qoldi:</h2>
- <div class="countdown">
-  <div class="time"><strong id="days">00</strong><span>KUN</span></div>
-  <div class="time"><strong id="hours">00</strong><span>SOAT</span></div>
-  <div class="time"><strong id="minutes">00</strong><span>MINUT</span></div>
-  <div class="time"><strong id="seconds">00</strong><span>SEKUND</span></div>
- </div>
 </header>
 
-<section id="music">
- <h2 class="section-title">🎵 Yangi yil qo‘shiqlari</h2>
- <div class="panel">
+<div class="container" id="top">
+
+ <!-- Siz yuborgan haqiqiy dizayn rasmi -->
+ <img class="design" src="image.png" alt="Yangi yil 2027 dizayni">
+
+ <!-- Yangi yil hisoblagichi -->
+ <section class="panel" id="timer">
+  <h2>🎉 Yangi yilgacha qancha vaqt qoldi?</h2>
+  <div class="timer">
+   <div class="time"><strong id="days">0</strong><span>KUN</span></div>
+   <div class="time"><strong id="hours">00</strong><span>SOAT</span></div>
+   <div class="time"><strong id="minutes">00</strong><span>MINUT</span></div>
+   <div class="time"><strong id="seconds">00</strong><span>SEKUND</span></div>
+  </div>
+ </section>
+
+ <!-- Musiqa -->
+ <section class="panel" id="music">
+  <h2>🎵 Yangi yil qo‘shiqlari</h2>
   <div id="playlist"></div>
-  <div class="now-playing" id="songName">Qo‘shiq tanlang 🎧</div>
-  <div class="player-controls">
+  <div id="nowPlaying">Qo‘shiq tanlang 🎧</div>
+  <div class="controls">
    <button onclick="previousSong()">⏮</button>
    <button onclick="togglePlay()" id="playBtn">▶</button>
    <button onclick="nextSong()">⏭</button>
    <input id="progress" type="range" min="0" max="100" value="0">
   </div>
   <audio id="audio"></audio>
- </div>
-</section>
+ </section>
 
-<section id="movies">
- <h2 class="section-title">🎬 Yangi yil kinolari</h2>
- <div class="movies">
+ <!-- Kinolar -->
+ <section class="panel" id="movies">
+  <h2>🎬 Yangi yil kinolari</h2>
+  <div class="movies">
 
-  <div class="movie">
-   <img src="https://images.unsplash.com/photo-1482517967863-00e15c9b44be?w=600" alt="Qishki uy manzarasi">
-   <h3>Uyda yolg‘iz</h3>
-   <p>Yangi yil bayramining mashhur oilaviy komediyasi.</p>
-   <a href="https://www.youtube.com/results?search_query=Home+Alone+official+trailer" target="_blank">▶ Treylerini ko‘rish</a>
+   <div class="movie">
+    <img src="https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=500" alt="Qish manzarasi">
+    <h3>Uyda yolg‘iz</h3>
+    <p>Yangi yilning mashhur oilaviy komediyasi.</p>
+    <a href="https://www.youtube.com/results?search_query=Home+Alone+official+trailer" target="_blank">▶ Treylerini ko‘rish</a>
+   </div>
+
+   <div class="movie">
+    <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=500" alt="Archa">
+    <h3>Klaus</h3>
+    <p>Mehr va do‘stlik haqida ajoyib multfilm.</p>
+    <a href="https://www.youtube.com/results?search_query=Klaus+official+trailer" target="_blank">▶ Treylerini ko‘rish</a>
+   </div>
+
+   <div class="movie">
+    <img src="https://images.unsplash.com/photo-1513297887119-d46091b24bfa?w=500" alt="Bayram bezaklari">
+    <h3>Grinch</h3>
+    <p>Yangi yil kayfiyatidagi qiziqarli film.</p>
+    <a href="https://www.youtube.com/results?search_query=The+Grinch+official+trailer" target="_blank">▶ Treylerini ko‘rish</a>
+   </div>
+
   </div>
+ </section>
+</div>
 
-  <div class="movie">
-   <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=600" alt="Bayram archasi">
-   <h3>Klaus</h3>
-   <p>Do‘stlik va mehr haqida ajoyib bayram multfilmi.</p>
-   <a href="https://www.youtube.com/results?search_query=Klaus+official+trailer" target="_blank">▶ Treylerini ko‘rish</a>
-  </div>
-
-  <div class="movie">
-   <img src="https://images.unsplash.com/photo-1513297887119-d46091b24bfa?w=600" alt="Rojdestvo bezaklari">
-   <h3>Grinch</h3>
-   <p>Yangi yil kayfiyatini o‘zgartiradigan qiziqarli film.</p>
-   <a href="https://www.youtube.com/results?search_query=The+Grinch+official+trailer" target="_blank">▶ Treylerini ko‘rish</a>
-  </div>
-
- </div>
-</section>
-
-<footer>
- ❤️ Yangi yil 2027 muborak! ❤️<br>
- <small>Baxt, quvonch va omad sizga yor bo‘lsin!</small>
-</footer>
+<footer>❤️ Yangi yil 2027 muborak! ❤️</footer>
 
 <script>
 // 2027-yil 1-yanvar, Toshkent vaqti
-const target = new Date("2027-01-01T00:00:00+05:00").getTime();
+const newYear=new Date("2027-01-01T00:00:00+05:00").getTime();
 
-function countdown(){
- const now = Date.now();
- let diff = Math.max(0,target-now);
-
- const days = Math.floor(diff/86400000);
- const hours = Math.floor((diff%86400000)/3600000);
- const minutes = Math.floor((diff%3600000)/60000);
- const seconds = Math.floor((diff%60000)/1000);
-
- document.getElementById("days").textContent=days;
- document.getElementById("hours").textContent=String(hours).padStart(2,"0");
- document.getElementById("minutes").textContent=String(minutes).padStart(2,"0");
- document.getElementById("seconds").textContent=String(seconds).padStart(2,"0");
-
- if(diff===0) document.querySelector(".hero h1").textContent="Yangi yil muborak!";
+function updateTimer(){
+ let d=Math.max(0,newYear-Date.now());
+ document.getElementById("days").textContent=Math.floor(d/86400000);
+ document.getElementById("hours").textContent=String(Math.floor(d%86400000/3600000)).padStart(2,"0");
+ document.getElementById("minutes").textContent=String(Math.floor(d%3600000/60000)).padStart(2,"0");
+ document.getElementById("seconds").textContent=String(Math.floor(d%60000/1000)).padStart(2,"0");
+ if(d===0) document.querySelector("#timer h2").textContent="🎉 Yangi yil muborak!";
 }
-countdown();
-setInterval(countdown,1000);
+updateTimer();
+setInterval(updateTimer,1000);
 
-// Qo‘shiqlar ro‘yxati
-// MP3 fayllarni GitHub'dagi music papkasiga joylang
-const songs = [
+// MP3 qo‘shiqlar
+const songs=[
  {name:"Yangi yil qo‘shig‘i 1",artist:"O‘zbekcha",file:"music/song1.mp3"},
  {name:"Yangi yil qo‘shig‘i 2",artist:"O‘zbekcha",file:"music/song2.mp3"},
  {name:"Yangi yil qo‘shig‘i 3",artist:"Bayram qo‘shiqlari",file:"music/song3.mp3"}
@@ -221,70 +194,55 @@ const songs = [
 
 let current=0;
 const audio=document.getElementById("audio");
-const playlist=document.getElementById("playlist");
 const playBtn=document.getElementById("playBtn");
 
-songs.forEach((song,index)=>{
- const row=document.createElement("div");
- row.className="music-row";
- row.innerHTML=`
-  <div class="music-icon">🎵</div>
-  <div class="music-info">
-   <b>${song.name}</b>
-   <small>${song.artist}</small>
-  </div>
-  <button onclick="playSong(${index})">▶</button>`;
- playlist.appendChild(row);
+songs.forEach((s,i)=>{
+ let div=document.createElement("div");
+ div.className="song";
+ div.innerHTML=`
+  <div style="font-size:27px">🎵</div>
+  <div class="song-info"><b>${s.name}</b><small>${s.artist}</small></div>
+  <button onclick="playSong(${i})">▶</button>`;
+ document.getElementById("playlist").appendChild(div);
 });
 
-function playSong(index){
- current=index;
- audio.src=songs[current].file;
- audio.play().then(()=>{
-  playBtn.textContent="⏸";
- }).catch(()=>{
-  alert("Qo‘shiq fayli topilmadi. GitHub'dagi music papkasini tekshiring.");
- });
- document.getElementById("songName").textContent="🎶 "+songs[current].name;
+function playSong(i){
+ current=i;
+ audio.src=songs[i].file;
+ audio.play().then(()=>playBtn.textContent="⏸")
+ .catch(()=>alert("Qo‘shiq topilmadi. music papkasidagi MP3 fayllarni tekshiring."));
+ document.getElementById("nowPlaying").textContent="🎶 "+songs[i].name;
 }
-
 function togglePlay(){
  if(!audio.src){playSong(0);return}
- if(audio.paused){
-  audio.play();
-  playBtn.textContent="⏸";
- }else{
-  audio.pause();
-  playBtn.textContent="▶";
- }
+ if(audio.paused){audio.play();playBtn.textContent="⏸"}
+ else{audio.pause();playBtn.textContent="▶"}
 }
 function nextSong(){playSong((current+1)%songs.length)}
 function previousSong(){playSong((current-1+songs.length)%songs.length)}
 
 audio.addEventListener("ended",nextSong);
 audio.addEventListener("timeupdate",()=>{
- if(audio.duration){
-  document.getElementById("progress").value=
-   audio.currentTime/audio.duration*100;
- }
+ if(audio.duration)document.getElementById("progress").value=audio.currentTime/audio.duration*100;
 });
 document.getElementById("progress").addEventListener("input",e=>{
- if(audio.duration) audio.currentTime=e.target.value/100*audio.duration;
+ if(audio.duration)audio.currentTime=e.target.value/100*audio.duration;
 });
 
 // Qor yog‘ishi
 function makeSnow(){
- const snow=document.createElement("div");
- snow.className="snow";
- snow.textContent="❄";
- snow.style.left=Math.random()*100+"vw";
- snow.style.fontSize=(10+Math.random()*16)+"px";
- const duration=4+Math.random()*6;
- snow.style.animationDuration=duration+"s";
- document.body.appendChild(snow);
- setTimeout(()=>snow.remove(),duration*1000);
+ let s=document.createElement("div");
+ s.className="snow";
+ s.textContent="❄";
+ s.style.left=Math.random()*100+"vw";
+ s.style.fontSize=(10+Math.random()*15)+"px";
+ let t=4+Math.random()*5;
+ s.style.animationDuration=t+"s";
+ document.body.appendChild(s);
+ setTimeout(()=>s.remove(),t*1000);
 }
 setInterval(makeSnow,180);
 </script>
+
 </body>
 </html>
