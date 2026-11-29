@@ -1,248 +1,131 @@
 
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yangi yil 2027 🎄</title>
+import os
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
 
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#020b24;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- background:#061735;padding:14px;text-align:center;
- border-bottom:2px solid #e9bd50;
-}
-header h1{color:#ffdc72;margin:5px}
-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-nav a{
- color:white;text-decoration:none;background:#102b5a;
- border:1px solid #579bff;border-radius:20px;
- padding:10px 15px;font-size:14px;
-}
-.container{width:95%;max-width:1100px;margin:20px auto}
-.design{
- width:100%;height:auto;display:block;
- border:2px solid #e9bd50;border-radius:12px;
- box-shadow:0 0 22px #087bff;
-}
-.panel{
- margin:25px 0;padding:22px;
- background:linear-gradient(140deg,#071d4b,#06102c);
- border:1px solid #278bff;border-radius:18px;
- box-shadow:0 0 18px #0754b9;
-}
-h2{text-align:center;color:#ffdf75}
-.timer{
- display:flex;justify-content:center;gap:12px;flex-wrap:wrap
-}
-.time{
- min-width:85px;text-align:center;padding:13px;
- border:1px solid #f3c64f;border-radius:12px;
- background:#020d2c;
-}
-.time strong{display:block;color:#ffdf75;font-size:30px}
-.time span{font-size:12px}
-.song{
- display:flex;align-items:center;gap:12px;
- background:#102b5a;border-radius:12px;
- padding:12px;margin:10px 0;
-}
-.song-info{flex:1}
-.song-info small{display:block;color:#b8d5ff;margin-top:5px}
-button{
- border:0;border-radius:22px;padding:10px 17px;
- color:white;background:linear-gradient(90deg,#075bff,#862cff);
- cursor:pointer;font-weight:bold;
-}
-.controls{
- display:flex;justify-content:center;align-items:center;
- gap:14px;flex-wrap:wrap;margin-top:18px
-}
-input[type=range]{width:180px;accent-color:#ffcf50}
-#nowPlaying{text-align:center;color:#ffdf75;margin-top:15px}
-.movies{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
- gap:18px;
-}
-.movie{
- background:#10244b;border:1px solid #3c8eff;
- border-radius:15px;overflow:hidden;text-align:center;
- padding-bottom:18px;
-}
-.movie img{width:100%;height:220px;object-fit:cover}
-.movie h3{color:#ffdf75}
-.movie p{padding:0 12px;color:#d3e2ff;font-size:14px}
-.movie a{
- display:inline-block;color:white;background:#d71932;
- text-decoration:none;padding:10px 16px;border-radius:20px;
- font-size:13px;
-}
-footer{text-align:center;padding:25px;color:#ffdf75}
-.snow{
- position:fixed;top:-20px;color:white;
- pointer-events:none;z-index:10;
- animation:fall linear forwards;
-}
-@keyframes fall{to{transform:translateY(105vh);opacity:.2}}
-@media(max-width:550px){
- .time{min-width:65px;padding:9px}
- .time strong{font-size:23px}
- .panel{padding:13px}
-}
-</style>
-</head>
+from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
+from telegram.ext import (
+    Application, CommandHandler, CallbackQueryHandler,
+    ContextTypes
+)
 
-<body>
+TOKEN = os.getenv("BOT_TOKEN")
+UZB = timezone(timedelta(hours=5))
 
-<header>
- <h1>🎄 Yangi yil 2027 🎄</h1>
- <nav>
-  <a href="#top">🏠 Bosh sahifa</a>
-  <a href="#timer">⏳ Hisoblagich</a>
-  <a href="#music">🎵 Musiqa</a>
-  <a href="#movies">🎬 Kinolar</a>
- </nav>
-</header>
+def main_menu():
+    return InlineKeyboardMarkup([
+        [InlineKeyboardButton("⏳ Yangi yil taymeri", callback_data="timer")],
+        [InlineKeyboardButton("🎵 Musiqalar", callback_data="music")],
+        [InlineKeyboardButton("🏠 Uyda yolg‘iz", callback_data="home")],
+        [InlineKeyboardButton("🎅 Klaus", callback_data="klaus")],
+        [InlineKeyboardButton("🚂 Shimoliy ekspress", callback_data="express")]
+    ])
 
-<div class="container" id="top">
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "🎄✨ YANGI YIL OLAMIGA XUSH KELIBSIZ! ✨🎄\n\n"
+        "❄️ Qorli tunlar, sehrli filmlar va yoqimli musiqalar!\n"
+        "Quyidagi bo‘limlardan birini tanlang:",
+        reply_markup=main_menu()
+    )
 
- <!-- Siz yuborgan haqiqiy dizayn rasmi -->
- <img class="design" src="image.png" alt="Yangi yil 2027 dizayni">
+async def buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    query = update.callback_query
+    await query.answer()
 
- <!-- Yangi yil hisoblagichi -->
- <section class="panel" id="timer">
-  <h2>🎉 Yangi yilgacha qancha vaqt qoldi?</h2>
-  <div class="timer">
-   <div class="time"><strong id="days">0</strong><span>KUN</span></div>
-   <div class="time"><strong id="hours">00</strong><span>SOAT</span></div>
-   <div class="time"><strong id="minutes">00</strong><span>MINUT</span></div>
-   <div class="time"><strong id="seconds">00</strong><span>SEKUND</span></div>
-  </div>
- </section>
+    if query.data == "timer":
+        now = datetime.now(UZB)
+        target = datetime(2027, 1, 1, 0, 0, 0, tzinfo=UZB)
+        left = target - now
 
- <!-- Musiqa -->
- <section class="panel" id="music">
-  <h2>🎵 Yangi yil qo‘shiqlari</h2>
-  <div id="playlist"></div>
-  <div id="nowPlaying">Qo‘shiq tanlang 🎧</div>
-  <div class="controls">
-   <button onclick="previousSong()">⏮</button>
-   <button onclick="togglePlay()" id="playBtn">▶</button>
-   <button onclick="nextSong()">⏭</button>
-   <input id="progress" type="range" min="0" max="100" value="0">
-  </div>
-  <audio id="audio"></audio>
- </section>
+        if left.total_seconds() <= 0:
+            message = "🎉 YANGI YIL KELDI! 2027 MUBORAK!"
+        else:
+            days = left.days
+            hours, remainder = divmod(left.seconds, 3600)
+            minutes, seconds = divmod(remainder, 60)
+            message = (
+                "⏳ 2027-YILGACHA QOLGAN VAQT:\n\n"
+                f"🎄 {days} kun\n"
+                f"🕒 {hours} soat\n"
+                f"⏰ {minutes} minut\n"
+                f"⌛ {seconds} sekund"
+            )
 
- <!-- Kinolar -->
- <section class="panel" id="movies">
-  <h2>🎬 Yangi yil kinolari</h2>
-  <div class="movies">
+        await query.edit_message_text(
+            message,
+            reply_markup=InlineKeyboardMarkup([
+                [InlineKeyboardButton("🔄 Yangilash", callback_data="timer")],
+                [InlineKeyboardButton("🏠 Bosh menyu", callback_data="back")]
+            ])
+        )
 
-   <div class="movie">
-    <img src="https://images.unsplash.com/photo-1543589077-47d81606c1bf?w=500" alt="Qish manzarasi">
-    <h3>Uyda yolg‘iz</h3>
-    <p>Yangi yilning mashhur oilaviy komediyasi.</p>
-    <a href="https://www.youtube.com/results?search_query=Home+Alone+official+trailer" target="_blank">▶ Treylerini ko‘rish</a>
-   </div>
+    elif query.data == "music":
+        await query.edit_message_text(
+            "🎵 YANGI YIL MUSIQALARI\n\n"
+            "Quyidagi musiqalardan birini tanlang:",
+            reply_markup=InlineKeyboardMarkup([
+                [InlineKeyboardButton("🏠 Uyda yolg‘iz musiqasi", callback_data="song_home")],
+                [InlineKeyboardButton("🎅 Klaus musiqasi", callback_data="song_klaus")],
+                [InlineKeyboardButton("🚂 Shimoliy ekspress musiqasi", callback_data="song_express")],
+                [InlineKeyboardButton("⬅️ Orqaga", callback_data="back")]
+            ])
+        )
 
-   <div class="movie">
-    <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=500" alt="Archa">
-    <h3>Klaus</h3>
-    <p>Mehr va do‘stlik haqida ajoyib multfilm.</p>
-    <a href="https://www.youtube.com/results?search_query=Klaus+official+trailer" target="_blank">▶ Treylerini ko‘rish</a>
-   </div>
+    elif query.data in ("home", "klaus", "express"):
+        films = {
+            "home": ("🏠 UYDA YOLG‘IZ", "Home Alone"),
+            "klaus": ("🎅 KLAUS", "Klaus"),
+            "express": ("🚂 SHIMOLIY EKSPRESS", "The Polar Express")
+        }
+        title, search = films[query.data]
+        await query.edit_message_text(
+            f"{title}\n\n🎬 Film treylerini ko‘rish uchun tugmani bosing.",
+            reply_markup=InlineKeyboardMarkup([
+                [InlineKeyboardButton(
+                    "▶️ Treylerini ko‘rish",
+                    url="https://www.youtube.com/results?search_query=" +
+                        search.replace(" ", "+") + "+trailer"
+                )],
+                [InlineKeyboardButton("🎵 Musiqalar", callback_data="music")],
+                [InlineKeyboardButton("⬅️ Bosh menyu", callback_data="back")]
+            ])
+        )
 
-   <div class="movie">
-    <img src="https://images.unsplash.com/photo-1513297887119-d46091b24bfa?w=500" alt="Bayram bezaklari">
-    <h3>Grinch</h3>
-    <p>Yangi yil kayfiyatidagi qiziqarli film.</p>
-    <a href="https://www.youtube.com/results?search_query=The+Grinch+official+trailer" target="_blank">▶ Treylerini ko‘rish</a>
-   </div>
+    elif query.data.startswith("song_"):
+        songs = {
+            "song_home": "uyda_yolgiz.mp3",
+            "song_klaus": "klaus.mp3",
+            "song_express": "shimoliy_ekspress.mp3"
+        }
+        filename = songs[query.data]
+        path = Path("music") / filename
 
-  </div>
- </section>
-</div>
+        if path.exists():
+            await query.message.reply_audio(
+                audio=str(path),
+                caption="🎄 Yoqimli tinglash!"
+            )
+        else:
+            await query.answer(
+                f"{filename} fayli hali music papkasiga joylanmagan.",
+                show_alert=True
+            )
 
-<footer>❤️ Yangi yil 2027 muborak! ❤️</footer>
+    elif query.data == "back":
+        await query.edit_message_text(
+            "🎄 Bosh menyu. Kerakli bo‘limni tanlang:",
+            reply_markup=main_menu()
+        )
 
-<script>
-// 2027-yil 1-yanvar, Toshkent vaqti
-const newYear=new Date("2027-01-01T00:00:00+05:00").getTime();
+def main():
+    if not TOKEN:
+        raise RuntimeError("BOT_TOKEN sozlanmagan!")
 
-function updateTimer(){
- let d=Math.max(0,newYear-Date.now());
- document.getElementById("days").textContent=Math.floor(d/86400000);
- document.getElementById("hours").textContent=String(Math.floor(d%86400000/3600000)).padStart(2,"0");
- document.getElementById("minutes").textContent=String(Math.floor(d%3600000/60000)).padStart(2,"0");
- document.getElementById("seconds").textContent=String(Math.floor(d%60000/1000)).padStart(2,"0");
- if(d===0) document.querySelector("#timer h2").textContent="🎉 Yangi yil muborak!";
-}
-updateTimer();
-setInterval(updateTimer,1000);
+    app = Application.builder().token(TOKEN).build()
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(CallbackQueryHandler(buttons))
+    app.run_polling()
 
-// MP3 qo‘shiqlar
-const songs=[
- {name:"Yangi yil qo‘shig‘i 1",artist:"O‘zbekcha",file:"music/song1.mp3"},
- {name:"Yangi yil qo‘shig‘i 2",artist:"O‘zbekcha",file:"music/song2.mp3"},
- {name:"Yangi yil qo‘shig‘i 3",artist:"Bayram qo‘shiqlari",file:"music/song3.mp3"}
-];
-
-let current=0;
-const audio=document.getElementById("audio");
-const playBtn=document.getElementById("playBtn");
-
-songs.forEach((s,i)=>{
- let div=document.createElement("div");
- div.className="song";
- div.innerHTML=`
-  <div style="font-size:27px">🎵</div>
-  <div class="song-info"><b>${s.name}</b><small>${s.artist}</small></div>
-  <button onclick="playSong(${i})">▶</button>`;
- document.getElementById("playlist").appendChild(div);
-});
-
-function playSong(i){
- current=i;
- audio.src=songs[i].file;
- audio.play().then(()=>playBtn.textContent="⏸")
- .catch(()=>alert("Qo‘shiq topilmadi. music papkasidagi MP3 fayllarni tekshiring."));
- document.getElementById("nowPlaying").textContent="🎶 "+songs[i].name;
-}
-function togglePlay(){
- if(!audio.src){playSong(0);return}
- if(audio.paused){audio.play();playBtn.textContent="⏸"}
- else{audio.pause();playBtn.textContent="▶"}
-}
-function nextSong(){playSong((current+1)%songs.length)}
-function previousSong(){playSong((current-1+songs.length)%songs.length)}
-
-audio.addEventListener("ended",nextSong);
-audio.addEventListener("timeupdate",()=>{
- if(audio.duration)document.getElementById("progress").value=audio.currentTime/audio.duration*100;
-});
-document.getElementById("progress").addEventListener("input",e=>{
- if(audio.duration)audio.currentTime=e.target.value/100*audio.duration;
-});
-
-// Qor yog‘ishi
-function makeSnow(){
- let s=document.createElement("div");
- s.className="snow";
- s.textContent="❄";
- s.style.left=Math.random()*100+"vw";
- s.style.fontSize=(10+Math.random()*15)+"px";
- let t=4+Math.random()*5;
- s.style.animationDuration=t+"s";
- document.body.appendChild(s);
- setTimeout(()=>s.remove(),t*1000);
-}
-setInterval(makeSnow,180);
-</script>
-
-</body>
-</html>
+if __name__ == "__main__":
+    main()
